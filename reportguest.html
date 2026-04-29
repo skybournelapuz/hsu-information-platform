@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMak HSU IP – FAQ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--umak-blue:#002347;
+--umak-accent:#FFD700;
+--glass:rgba(255,255,255,.95);
+}
+
+body{
+margin:0;
+font-family:'Open Sans',sans-serif;
+background:url('umakadmn.jpg') no-repeat center center fixed;
+background-size:cover;
+}
+
+header{
+background:var(--umak-blue);
+color:white;
+padding:25px;
+text-align:center;
+border-bottom:4px solid var(--umak-accent);
+}
+
+nav{
+background:rgba(0,85,165,.8);
+backdrop-filter:blur(10px);
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:600;
+}
+
+nav a.disabled{
+pointer-events:none;
+color:gray;
+cursor:default;
+}
+
+main{
+max-width:900px;
+margin:40px auto;
+padding:20px;
+}
+
+.hero{
+background:var(--glass);
+padding:30px;
+border-radius:10px;
+text-align:center;
+margin-bottom:20px;
+}
+
+.hero h2{
+font-family:'Montserrat',sans-serif;
+color:var(--umak-blue);
+}
+
+.search-box{
+margin-top:15px;
+}
+
+.search-box input{
+width:80%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.category{
+margin-top:25px;
+font-weight:600;
+color:white;
+background:var(--umak-blue);
+padding:10px;
+border-radius:6px;
+}
+
+.faq-container{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-top:10px;
+}
+
+.faq{
+background:var(--glass);
+border-radius:10px;
+padding:16px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.faq h3{
+margin:0;
+color:var(--umak-blue);
+}
+
+.faq p{
+display:none;
+margin-top:8px;
+}
+
+.help-box{
+margin-top:30px;
+background:var(--glass);
+padding:25px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.help-box h3{
+color:var(--umak-blue);
+}
+
+footer{
+position:fixed;
+bottom:0;
+width:100%;
+padding:15px;
+background:#003366;
+color:white;
+text-align:center;
+}
+.logout-btn {
+    color:#fa605b;text-decoration:none;margin:0 15px;font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>UMak HSU Information Platform</h1>
+<p>University of Makati</p>
+</header>
+
+<nav>
+<a href="homepageguest.html">Home</a>
+<a href="coursecatalogpageguest.html">Tracks</a>
+<a href="aboutpageguest.html">About Us</a>
+<a href="contactpageguest.html">Contacts</a>
+<a href="#" class="disabled">FAQ</a>
+   <a href="studentloginpage.php">Log In</a>
+</nav>
+
+<main>
+
+<div class="hero">
+<h2>Frequently Asked Questions</h2>
+<p>Find answers to common questions about HSU E-Learning.</p>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search a question...">
+</div>
+</div>
+
+<div class="category">General Questions</div>
+
+<div class="faq-container">
+
+<div class="faq">
+<h3>What is HSU E-Learning?</h3>
+<p>HSU E-Learning is an online platform that helps Senior High School students explore their academic tracks and access learning information.</p>
+</div>
+
+<div class="faq">
+<h3>Who can use this website?</h3>
+<p>This platform is designed for Senior High School students of the University of Makati.</p>
+</div>
+
+</div>
+
+<div class="category">Academic Tracks</div>
+
+<div class="faq-container">
+
+<div class="faq">
+<h3>What tracks are available in HSU?</h3>
+<p>Students may choose from tracks such as STEM, ABM, HUMSS, and other specialized programs.</p>
+</div>
+
+<div class="faq">
+<h3>Can this website help me choose my strand?</h3>
+<p>Yes. It provides information about each track to help students understand their options.</p>
+</div>
+
+</div>
+
+<div class="category">Support</div>
+
+<div class="faq-container">
+
+<div class="faq">
+<h3>Where can I get more information?</h3>
+<p>You can visit the Contact page or reach out to the University of Makati for official inquiries.</p>
+</div>
+
+</div>
+
+<div class="category">Data Privacy</div>
+
+<div class="faq-container">
+
+<div class="faq">
+<h3>How does HSU E-Learning handle student data?</h3>
+<p>HSU E-Learning follows the data privacy principles of the University of Makati by ensuring that student personal data is collected, processed, and protected responsibly. The platform recognizes its responsibility to safeguard student information and maintain confidentiality.</p>
+</div>
+
+<div class="faq">
+<h3>What law protects student data?</h3>
+<p>Student data is protected under Republic Act No. 10173, also known as the Data Privacy Act of 2012, ensuring that personal information is handled securely and lawfully.</p>
+</div>
+
+<div class="faq">
+<h3>What student information is collected?</h3>
+<p>The system may collect necessary student information such as names, academic preferences, and usage data. This is limited only to what is required to support educational services.</p>
+</div>
+
+<div class="faq">
+<h3>How is student data used?</h3>
+<p>Collected information is used solely for educational purposes, such as improving the platform, guiding students in track selection, and enhancing user experience.</p>
+</div>
+
+<div class="faq">
+<h3>How is student data protected?</h3>
+<p>HSU E-Learning implements appropriate technical and organizational safeguards to prevent unauthorized access, disclosure, or misuse of student data.</p>
+</div>
+
+</div>
+
+<div class="help-box">
+<h3>Still need help?</h3>
+<p>If your question is not listed here, feel free to contact us through the Contacts page.</p>
+</div>
+
+</main>
+
+<footer>© 2026 UMak HSU IP (Viewing as Guest)</footer>
+
+<script>
+
+const faqs=document.querySelectorAll(".faq");
+
+faqs.forEach(faq=>{
+faq.addEventListener("click",()=>{
+const p=faq.querySelector("p");
+p.style.display=p.style.display==="block"?"none":"block";
+});
+});
+
+document.getElementById("search").addEventListener("keyup",function(){
+let filter=this.value.toLowerCase();
+faqs.forEach(faq=>{
+let text=faq.innerText.toLowerCase();
+faq.style.display=text.includes(filter)?"block":"none";
+});
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMak HSU Information Platform - Tracks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --umak-blue:#002347;
+    --umak-accent:#FFD700;
+    --glass:rgba(255,255,255,.95);
+}
+
+body{
+    margin:0;
+    font-family:'Open Sans',sans-serif;
+    background:url('umakadmn.jpg') no-repeat center center fixed;
+    background-size:cover;
+
+    /* NEW: layout fix */
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+header{
+    background:var(--umak-blue);
+    color:white;
+    padding:25px;
+    text-align:center;
+    border-bottom:4px solid var(--umak-accent);
+}
+
+nav{
+    background:rgba(0,85,165,.8);
+    backdrop-filter:blur(10px);
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:600;
+}
+
+/* NEW: main content area */
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+/* FIXED footer alignment */
+footer{
+    padding:15px;
+    background:#003366;
+    color:white;
+    text-align:center;
+}
+
+/* disabled link */
+nav a.disabled {
+    pointer-events: none;
+    color: gray;
+    cursor: default;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Selected Track: Sports</h1>
+<p>UMak HSU Information Platform</p>
+</header>
+
+<nav>
+<a href="coursecatalogpage.html" onclick="return confirm('Are you sure you want return to track selection?')">Go Back to Track Selection</a>
+</nav>
+
+<main>
+    <h2></h2>
+</main>
+
+<footer>© 2026 UMak HSU IP</footer>
+
+<script>
+function openModal(id){
+    document.getElementById(id).classList.add("active");
+}
+function closeAll(){
+    document.querySelectorAll(".modal").forEach(m=>m.classList.remove("active"));
+}
+</script>
+
+</body>
+</html>

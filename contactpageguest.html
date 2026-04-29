@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMak HSU IP - Contacts</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+
+<style>
+:root{
+    --umak-blue:#002347;
+    --umak-accent:#FFD700;
+    --glass:rgba(255,255,255,.95);
+}
+
+
+body{
+    margin:0;
+    font-family:'Open Sans',sans-serif;
+    background:url('umakadmn.jpg') no-repeat center center fixed;
+    background-size:cover;
+}
+
+
+header{
+    background:var(--umak-blue);
+    color:white;
+    padding:25px;
+    text-align:center;
+    border-bottom:4px solid var(--umak-accent);
+}
+
+
+nav{
+    background:rgba(0,85,165,.8);
+    backdrop-filter:blur(10px);
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+nav a{color:white;text-decoration:none;margin:0 15px;font-weight:600;}
+
+
+main{
+
+max-width:1100px;
+
+margin:40px auto;
+
+padding:20px;
+
+}
+
+
+.hero{
+
+background:var(--glass);
+
+padding:40px;
+
+border-radius:12px;
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+
+.hero h2{
+
+font-family:'Montserrat',sans-serif;
+
+color:var(--umak-blue);
+
+margin-bottom:10px;
+
+}
+
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: #003366;
+    color: white;
+    text-align: center;
+    }
+
+
+    nav a.disabled { pointer-events: none; color: gray; cursor: default; }
+    .logout-btn {
+    color:#fa605b;text-decoration:none;margin:0 15px;font-weight:600;
+}
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+<h1>UMak HSU Information Platform</h1>
+<p>University of Makati</p>
+</header>
+
+
+    <nav>
+      <a href="homepageguest.html">Home</a>
+      <a href="coursecatalogpageguest.html">Tracks</a>
+      <a href="aboutpageguest.html">About Us</a>
+      <a href="#" class="disabled">Contacts</a>
+      <a href="reportguest.html">FAQ</a>
+         <a href="studentloginpage.php" >Login</a>
+    </nav>
+
+
+<main>
+
+<div class="hero">
+
+<h2>Available Contacts</h2>
+
+<p>
+   📞   (02) 883 1871
+</p>
+
+<p>
+   ✉️   hsu@umak.edu.ph
+</p>
+    
+<h2>Other links regarding HSU:</h2>
+
+<p>
+    Higher School ng Umak Facebook Page:
+</p>
+
+<p2>
+    https://www.facebook.com/share/1BiJVaMhwB/
+</p2>
+   
+<p>
+    UMak CAS Facebook Page:
+</p>   
+    
+<p2>
+    https://www.facebook.com/share/185qEejFyb/
+</p2>  
+  
+</div>
+
+</main>
+
+
+<footer>© 2026 UMak HSU IP (Viewing as Guest)</footer>
+
+
+<script>
+function openModal(id){
+    document.getElementById(id).classList.add("active");
+}
+function closeAll(){
+    document.querySelectorAll(".modal").forEach(m=>m.classList.remove("active"));
+}
+</script>
+
+
+</body>
+</html>
+
+
+
+
+

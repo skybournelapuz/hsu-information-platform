@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMak HSU Information Platform - Tracks</title>
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+
+
+
+<style>
+:root{
+    --umak-blue:#002347;
+    --umak-accent:#FFD700;
+    --glass:rgba(255,255,255,.95);
+}
+
+
+
+
+body{
+    margin:0;
+    font-family:'Open Sans',sans-serif;
+    background:url('umakadmn.jpg') no-repeat center center fixed;
+    background-size:cover;
+}
+
+
+
+
+header{
+    background:var(--umak-blue);
+    color:white;
+    padding:25px;
+    text-align:center;
+    border-bottom:4px solid var(--umak-accent);
+}
+
+
+
+
+nav{
+    background:rgba(0,85,165,.8);
+    backdrop-filter:blur(10px);
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+nav a{color:white;text-decoration:none;margin:0 15px;font-weight:600;}
+
+
+
+
+.container{
+    padding:40px;
+    max-width:1200px;
+    margin:auto;
+    text-align:center;
+}
+
+
+
+
+/* TRACK CARDS */
+.track-selection-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.track-card{
+    background:var(--glass);
+    padding:40px 20px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+    cursor:pointer;
+    transition:.4s;
+}
+.track-card:hover{transform:translateY(-10px);}
+.track-card h2{color:var(--umak-blue);font-family:Montserrat;}
+
+
+
+
+/* MODAL */
+.modal{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(.9);
+    width:95%;
+    max-width:1150px;
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    display:none;
+    opacity:0;
+    transition:.35s;
+    z-index:9999;
+    max-height:90vh;
+    overflow-y:auto;
+}
+.modal.active{
+    display:block;
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+}
+.close-x{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:42px;
+    cursor:pointer;
+    color:#999;
+}
+
+
+
+
+/* TOP SECTION */
+.modal-top{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:30px;
+    align-items:center;
+    padding-bottom:25px;
+    border-bottom:2px solid #eee;
+}
+.modal-top img{
+    width:100%;
+    border-radius:18px;
+}
+
+
+
+
+/* TEXT ORDER */
+.strand-title{
+    font-family:Montserrat;
+    color:var(--umak-blue);
+    font-size:30px;
+    margin:0;
+}
+.strand-full{
+    color:#1d4fa3;
+    font-weight:600;
+    margin:6px 0;
+}
+.strand-desc{
+    color:#666;
+    margin:10px 0 18px;
+}
+
+
+
+
+/* BOTTOM */
+.modal-bottom{
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    gap:30px;
+    margin-top:30px;
+}
+
+
+
+
+/* STRAND LIST */
+.strand-list h4{
+    margin:0 0 5px;
+    color:var(--umak-blue);
+}
+.strand-list p{
+    margin:0 0 15px;
+    color:#666;
+}
+
+
+
+
+/* VIDEO */
+.video-crop{
+    width:100%;
+    height:340px;
+    overflow:hidden;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+.video-crop iframe{
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+
+
+
+.btn-enroll{
+    background:var(--umak-blue);
+    color:white;
+    padding:14px 30px;
+    border:none;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+}
+.btn-enroll:hover{
+    background:var(--umak-accent);
+    color:var(--umak-blue);
+}
+
+
+
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: #003366;
+    color: white;
+    text-align: center;
+    }
+    nav a.disabled { pointer-events: none; color: gray; cursor: default; }
+    .logout-btn {
+    color:#fa605b;text-decoration:none;margin:0 15px;font-weight:600;
+}
+</style>
+</head>
+
+
+
+
+<body>
+
+
+
+
+<header>
+<h1>UMak HSU Information Platform</h1>
+<p>University of Makati</p>
+</header>
+
+
+
+
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="#" class="disabled">Tracks</a>
+      <a href="aboutpage.html">About Us</a>
+      <a href="contactpage.html">Contacts</a>
+      <a href="report.html">FAQ</a>
+
+         <a href="studentloginpage.php" class="logout-btn" onclick="return confirm('Are you sure you want to log out?');">Logout</a>
+    </nav>
+
+
+
+
+<div class="container">
+<h1 style="color:white;text-shadow:2px 2px 10px rgba(0,0,0,.6);margin-bottom:50px;">
+Track Selection
+</h1>
+
+
+
+
+<div class="track-selection-grid">
+<div class="track-card" onclick="openModal('academicModal')">
+<h2>Academic Track</h2>
+<button class="btn-enroll">View Academics</button>
+</div>
+
+
+
+
+<div class="track-card" onclick="openModal('tvlModal')">
+<h2>TVL Track</h2>
+<button class="btn-enroll">View TVL</button>
+</div>
+
+
+
+
+<div class="track-card" onclick="openModal('artsModal')">
+<h2>Arts & Design</h2>
+<button class="btn-enroll">View Arts</button>
+</div>
+
+
+
+
+<div class="track-card" onclick="openModal('sportsModal')">
+<h2>Sports Track</h2>
+<button class="btn-enroll">View Sports</button>
+</div>
+</div>
+</div>
+
+
+
+
+<!-- MODAL TEMPLATE EXAMPLE (ACADEMIC) -->
+<div id="academicModal" class="modal">
+<span class="close-x" onclick="closeAll()">&times;</span>
+
+
+<div class="modal-top">
+<img src="imagespbl/academic.jpg" alt="Academic">
+
+
+<div style="text-align:left;">
+<h2 class="strand-title">Academic Track</h2>
+<div class="strand-full">Senior High School Academic Strand</div>
+<div class="strand-desc">
+Prepares students for college through specialized strands like ABM, HUMSS, and STEM.
+</div>
+<button class="btn-enroll" onclick="enrollmentACAD()">Proceed to Enrollment</button>
+</div>
+</div>
+
+
+<div class="modal-bottom">
+<div class="strand-list">
+
+
+<h4>ABM</h4>
+<p>Focus on business, finance, and entrepreneurship.</p>
+
+
+<h4>HUMSS</h4>
+<p>Social sciences, communication, and humanities studies.</p>
+
+
+<h4>STEM</h4>
+<p>Science, engineering, and technology specialization.</p>
+
+
+<h4>STEM-Health</h4>
+<p>Preparation for medical and health science careers.</p>
+
+
+</div>
+
+
+<div class="video-crop">
+<iframe src="https://www.youtube-nocookie.com/embed/NbtnP5Wbwp8" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+
+
+
+<!-- COPY SAME STRUCTURE FOR OTHER TRACKS -->
+<div id="tvlModal" class="modal">
+<span class="close-x" onclick="closeAll()">&times;</span>
+
+
+
+
+<div class="modal-top">
+<img src="imagespbl/tvl.jpg">
+<div style="text-align:left;">
+<h2 class="strand-title">TVL</h2>
+<div class="strand-full">Technical-Vocational-Livelihood</div>
+<div class="strand-desc">
+Hands-on technical training preparing students for immediate employment and certifications.
+</div>
+<button class="btn-enroll" onclick="enrollmentTVL()">Proceed to Enrollment</button>
+</div>
+</div>
+
+
+
+
+<div class="modal-bottom">
+<div class="strand-list">
+<h4>Computer Programming (CPG)</h4>
+<p>Software development and coding.</p>
+
+
+
+
+<h4>Computer Servicing (CSS)</h4>
+<p>Hardware, networking, and repair.</p>
+
+
+
+
+<h4>Tourism Operations</h4>
+<p>Travel and hospitality services.</p>
+</div>
+
+
+
+
+<div class="video-crop">
+<iframe src="https://www.youtube-nocookie.com/embed/-5YvUq52BUE" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+
+
+
+<div id="artsModal" class="modal">
+<span class="close-x" onclick="closeAll()">&times;</span>
+
+
+
+
+<div class="modal-top">
+<img src="imagespbl/arts.jpg">
+<div style="text-align:left;">
+<h2 class="strand-title">Arts & Design</h2>
+<div class="strand-full">Creative Performance and Visual Arts</div>
+<div class="strand-desc">
+Develop artistic expression in music, performance, and visual design.
+</div>
+<button class="btn-enroll" onclick="enrollmentARTS()">Proceed to Enrollment</button>
+</div>
+</div>
+
+
+
+
+<div class="modal-bottom">
+<div class="strand-list">
+<h4>Music Production</h4>
+<p>Composition and audio technology.</p>
+
+
+
+
+<h4>Visual Arts</h4>
+<p>Drawing, painting, and multimedia design.</p>
+</div>
+
+
+
+
+<div class="video-crop">
+<iframe src="https://www.youtube-nocookie.com/embed/_tov9ZhqKdY" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+
+
+
+<div id="sportsModal" class="modal">
+<span class="close-x" onclick="closeAll()">&times;</span>
+
+
+
+
+<div class="modal-top">
+<img src="imagespbl/sports.jpg">
+<div style="text-align:left;">
+<h2 class="strand-title">Sports</h2>
+<div class="strand-full">Athletics and Coaching Sciences</div>
+<div class="strand-desc">
+Training in fitness instruction, coaching, and sports management.
+</div>
+<button class="btn-enroll" onclick="enrollmentSPORTS()">Proceed to Enrollment</button>
+</div>
+</div>
+
+
+
+
+<div class="modal-bottom">
+<div class="strand-list">
+<h4>Sports Science</h4>
+<p>Body mechanics, training, and health.</p>
+
+
+
+
+<h4>Coaching</h4>
+<p>Professional sports leadership and training methods.</p>
+</div>
+
+
+
+
+<div class="video-crop">
+<iframe src="https://www.youtube-nocookie.com/embed/6nOFm8QGzXY" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+
+
+
+<footer>© 2026 UMak HSU IP</footer>
+
+
+
+
+<script>
+function openModal(id){
+    document.getElementById(id).classList.add("active");
+}
+function closeAll(){
+    document.querySelectorAll(".modal").forEach(m=>m.classList.remove("active"));
+}
+
+function enrollmentACAD() {
+    window.location.href = "studentinfoacademic.html";
+}
+
+function enrollmentTVL() {
+    window.location.href = "studentinfotvl.html";
+}
+
+function enrollmentARTS() {
+    window.location.href = "studentinfoarts.html";
+}
+
+function enrollmentSPORTS() {
+    window.location.href = "studentinfosports.html";
+}
+</script>
+
+
+
+
+</body>
+</html>
+
